@@ -1,0 +1,25 @@
+:root {
+  /* Base Colors */
+  --color-bg: #000000;
+  --color-primary: #8E1616;
+  --color-secondary: #261FB3;
+  --color-text-main: #FBE4D6;
+  --color-text-muted: #F8EEDF;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(to bottom right, #8E1616, #6B1010);
+  --gradient-bg: linear-gradient(to bottom right, #000000, #000000);
+  
+  /* Glow Effects */
+  --glow-primary: rgba(142, 22, 22, 0.4);
+  --glow-secondary: rgba(38, 31, 179, 0.5);
+}
+
+/* Optional: Dark/Light mode variations */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: #F5F5F5;
+    --color-text-main: #1A1A1A;
+    --color-text-muted: #4A4A4A;
+  }
+}

@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import your fonts if needed */
+
+@layer base {
+  /* Apply base styles */
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-black text-boxing-cream;
+  }
+  
+  /* Custom CSS variables for colors */
+  :root {
+    --color-bg: #000000;
+    --color-primary: #8E1616;
+    --color-secondary: #261FB3;
+    --color-text-main: #FBE4D6;
+    --color-text-muted: #F8EEDF;
+    --color-primary-gradient: linear-gradient(to bottom right, #8E1616, #6B1010);
+    --color-secondary-gradient: linear-gradient(to bottom right, #261FB3, #1A1499);
+    --color-glow-primary: rgba(142, 22, 22, 0.4);
+    --color-glow-secondary: rgba(38, 31, 179, 0.5);
+  }
+}
+
+@layer components {
+  /* Reusable component classes */
+  
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-boxing-primary text-boxing-cream font-bold py-3 px-6 rounded-lg 
+           border-2 border-boxing-red shadow-boxing-primary 
+           hover:shadow-boxing-primary-lg hover:translate-y-[-2px]
+           transition-all duration-300 ease-in-out
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+  }
+  
+  .btn-secondary {
+    @apply bg-boxing-secondary text-boxing-cream font-bold py-3 px-6 rounded-lg 
+           border-2 border-boxing-blue shadow-boxing-secondary 
+           hover:shadow-boxing-secondary-lg hover:translate-y-[-2px]
+           transition-all duration-300 ease-in-out;
+  }
+  
+  .btn-gradient-primary {
+    @apply bg-gradient-to-br from-[#8E1616] to-[#6B1010] text-boxing-cream 
+           font-bold py-3 px-6 rounded-lg border-2 border-boxing-red 
+           shadow-boxing-primary hover:shadow-boxing-primary-lg
+           transition-all duration-300;
+  }
+  
+  .btn-gradient-secondary {
+    @apply bg-gradient-to-br from-[#261FB3] to-[#1A1499] text-boxing-cream 
+           font-bold py-3 px-6 rounded-lg border-2 border-boxing-blue 
+           shadow-boxing-secondary hover:shadow-boxing-secondary-lg
+           transition-all duration-300;
+  }
+  
+  /* Card Styles */
+  .card-primary {
+    @apply bg-gradient-to-br from-black to-black rounded-xl p-6 
+           border-2 border-boxing-red shadow-boxing-primary 
+           backdrop-blur-sm bg-opacity-70;
+  }
+  
+  .card-secondary {
+    @apply bg-gradient-to-br from-black to-black rounded-xl p-6 
+           border-2 border-boxing-blue shadow-boxing-secondary 
+           backdrop-blur-sm bg-opacity-70;
+  }
+  
+  /* Text Styles */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-[#8E1616] to-[#6B1010] bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-secondary {
+    @apply bg-gradient-to-r from-[#261FB3] to-[#1A1499] bg-clip-text text-transparent;
+  }
+  
+  /* Layout Styles */
+  .page-container {
+    @apply min-h-screen bg-gradient-to-br from-black via-gray-900 to-black p-4 md:p-6;
+  }
+  
+  /* Timer Specific */
+  .timer-display {
+    @apply text-8xl font-bold tracking-tighter;
+  }
+  
+  .timer-work {
+    @apply text-boxing-red;
+  }
+  
+  .timer-rest {
+    @apply text-green-500;
+  }
+  
+  .round-badge {
+    @apply bg-boxing-primary text-boxing-cream px-4 py-2 rounded-full 
+           font-bold text-xl shadow-boxing-primary;
+  }
+}
+
+@layer utilities {
+  /* Custom utility classes */
+  .bg-boxing-gradient {
+    background: linear-gradient(to bottom right, #000000, #000000);
+  }
+  
+  .text-shadow-glow-primary {
+    text-shadow: 0 0 10px rgba(142, 22, 22, 0.6);
+  }
+  
+  .text-shadow-glow-secondary {
+    text-shadow: 0 0 10px rgba(38, 31, 179, 0.6);
+  }
+  
+  /* Glass morphism effect */
+  .glass-effect {
+    @apply backdrop-blur-md bg-black bg-opacity-40 border border-white border-opacity-10;
+  }
+  
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+}
+/* Add this to your existing index.css file */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+/* Add this to your existing index.css file */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* Add these head movement animations to your index.css file */
+@keyframes head-slip-left {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-15px); }
+}
+
+@keyframes head-slip-right {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(15px); }
+}
+
+@keyframes head-duck {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(20px); }
+}
+
+@keyframes head-roll-left {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-20deg); }
+}
+
+@keyframes head-roll-right {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(20deg); }
+}
+
+@keyframes head-move {
+  0% { transform: translateX(0) translateY(0) rotate(0); }
+  50% { transform: var(--head-transform); }
+  100% { transform: translateX(0) translateY(0) rotate(0); }
+}
+
+
+/* Add to your index.css file - IMPROVED ANIMATIONS */
+@keyframes head-slip-left {
+  0% { transform: translateX(0) rotate(0); }
+  30% { transform: translateX(-25px) rotate(-10deg); }
+  70% { transform: translateX(-25px) rotate(-10deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+@keyframes head-slip-right {
+  0% { transform: translateX(0) rotate(0); }
+  30% { transform: translateX(25px) rotate(10deg); }
+  70% { transform: translateX(25px) rotate(10deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+@keyframes head-duck {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(30px); }
+  70% { transform: translateY(30px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes head-roll-left {
+  0% { transform: translateX(0) rotate(0); }
+  30% { transform: translateX(-15px) rotate(-25deg); }
+  70% { transform: translateX(-15px) rotate(-25deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+@keyframes head-roll-right {
+  0% { transform: translateX(0) rotate(0); }
+  30% { transform: translateX(15px) rotate(25deg); }
+  70% { transform: translateX(15px) rotate(25deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+/* Defense-specific animations with better timing */
+.head-slip-left {
+  animation: head-slip-left 0.4s ease-out !important;
+  animation-delay: 0ms !important;
+}
+
+.head-slip-right {
+  animation: head-slip-right 0.4s ease-out !important;
+  animation-delay: 0ms !important;
+}
+
+.head-duck {
+  animation: head-duck 0.4s ease-out !important;
+  animation-delay: 0ms !important;
+}
+
+.head-roll-left {
+  animation: head-roll-left 0.4s ease-out !important;
+  animation-delay: 0ms !important;
+  transform-origin: center bottom !important;
+}
+
+.head-roll-right {
+  animation: head-roll-right 0.4s ease-out !important;
+  animation-delay: 0ms !important;
+  transform-origin: center bottom !important;
+}
+/* ANTICIPATORY HEAD MOVEMENT ANIMATIONS */
+@keyframes head-prepare-next {
+  0%, 100% { transform: translateX(0) translateY(0) rotate(0); }
+  50% { transform: translateX(var(--head-prepare-x, 0)) translateY(var(--head-prepare-y, 0)) rotate(var(--head-prepare-rotate, 0)); }
+}
+
+@keyframes head-move-active {
+  0% { transform: translateX(0) translateY(0) rotate(0); }
+  15% { transform: translateX(var(--head-x, 0)) translateY(var(--head-y, 0)) rotate(var(--head-rotate, 0)); }
+  85% { transform: translateX(var(--head-x, 0)) translateY(var(--head-y, 0)) rotate(var(--head-rotate, 0)); }
+  100% { transform: translateX(0) translateY(0) rotate(0); }
+}
+
+/* Apply anticipation animations */
+.head-prepare-next {
+  animation: head-prepare-next 0.8s ease-in-out infinite !important;
+  --head-prepare-x: calc(var(--next-x, 0) * 0.3);
+  --head-prepare-y: calc(var(--next-y, 0) * 0.3);
+  --head-prepare-rotate: calc(var(--next-rotate, 0) * 0.3);
+}
+
+.head-move-active {
+  animation: head-move-active 0.3s ease-out !important;
+  --head-x: var(--current-x, 0);
+  --head-y: var(--current-y, 0);
+  --head-rotate: var(--current-rotate, 0);
+}
+
+/* Sync with combo speed */
+.animate-combo-timing {
+  animation-duration: var(--combo-speed, 1200ms) !important;
+}
+
+/* Faster animations */
+.animate-pulse-fast {
+  animation: pulse-fast 0.3s ease-in-out infinite !important;
+}
+
+.animate-bounce-fast {
+  animation: bounce-fast 0.3s ease-in-out infinite !important;
+}
